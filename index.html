@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Animated Gradient Text</title>
+<style>
+  :root{
+    --size: 4.5rem;
+    --speed: 8s;             
+    --angle: 45deg;          
+  }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    background:#081226;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  }
+
+  .animated {
+    font-size:var(--size);
+    font-weight:900;
+    letter-spacing: -0.03em;
+    
+    background: linear-gradient(var(--angle),
+                #ff6a00 0%,
+                #ee0979 25%,
+                #8e2de2 50%,
+                #06b6d4 75%,
+                #ff6a00 100%);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: slide-bg var(--speed) linear infinite;
+  }
+
+  @keyframes slide-bg {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .animated {
+      animation: none;
+      background-size: 100% 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="animated">NEXT BIT</div>
+</body>
+</html>
